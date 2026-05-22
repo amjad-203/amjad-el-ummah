@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>أمجاد الأمة</title>
+  <link rel="shortcut icon" type="X-icon" href="Logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1a5f7a;
+      --secondary: #57c5b6;
+      --accent: #f9c74f;
+      --light: #f8f9fa;
+      --dark: #0f2027;
+      --success: #2a9d8f;
+      --support: #e9b741;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --gradient: linear-gradient(135deg, #1a5f7a 0%, #57c5b6 100%);
+      --book-gradient: linear-gradient(135deg, #2a9d8f 0%, #57c5b6 100%);
+      --gradient-dark: linear-gradient(135deg, #0f2027 0%, #203a43 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(180deg, #f0f7ff 0%, #e6f7f5 100%);
+      color: #333;
+      min-height: 100vh;
+      opacity: 1;
+      transition: opacity 0.35s ease-out;
+    }
+    
+    body.fade-out {
+      opacity: 0;
+    }
+
+    /* الهيدر */
+    .memorize-header {
+      background: var(--book-gradient);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .memorize-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%232a9d8f' fill-opacity='0.08' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.6;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .memorize-header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+    }
+
+    .highlight {
+      color: var(--accent);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .memorize-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+
+    .quran-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* أزرار التنقل */
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 30px 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--gradient);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 15px rgba(26, 95, 122, 0.3);
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(26, 95, 122, 0.4);
+    }
+
+    .nav-btn.secondary {
+      background: var(--gradient);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    /* زر الدعم */
+    .support-btn {
+      background: var(--support) !important;
+      color: var(--dark) !important;
+    }
+
+    .support-btn i {
+      color: var(--dark);
+    }
+
+    /* حاوية المستويات (تظهر افتراضيًا) */
+    .levels-wrapper {
+      display: block;
+    }
+
+    /* حاوية صفحة التفاصيل (مخفية افتراضيًا) */
+    .level-detail-page {
+      display: none;
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .memorize-container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      right: 50%;
+      transform: translateX(50%);
+      width: 100px;
+      height: 4px;
+      background: var(--book-gradient);
+      border-radius: 2px;
+    }
+
+    /* مستويات الحفظ */
+    .levels-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .level-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: all 0.3s ease;
+      border-top: 5px solid var(--secondary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .level-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .level-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--book-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+      margin: 0 auto 20px;
+    }
+
+    .level-card h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .level-desc {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .level-stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--secondary);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    .memorize-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #333;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 15px rgba(249, 199, 79, 0.3);
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .memorize-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(249, 199, 79, 0.5);
+      background: #ffb142;
+    }
+
+    /* ===== تصميم صفحة التفاصيل ===== */
+    .detail-header {
+      background: var(--gradient-dark);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .detail-header h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .detail-header p {
+      opacity: 0.9;
+    }
+
+    /* إحصائيات المحتوى - جديدة */
+    .content-stats {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-radius: 60px;
+      padding: 12px 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border: 1px solid rgba(26, 95, 122, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .stat-item i {
+      font-size: 1.4rem;
+    }
+    
+    .stat-item.pdf-stat {
+      cursor: pointer;
+    }
+    
+    .stat-item.pdf-stat i {
+      color: #d32f2f;
+    }
+    
+    .stat-item.pdf-stat:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(211, 47, 47, 0.15);
+      background: linear-gradient(135deg, #fff0f0, #f8f9fa);
+      border-color: #d32f2f;
+    }
+    
+    .stat-item.video-stat {
+      cursor: pointer;
+    }
+    
+    .stat-item.video-stat i {
+      color: var(--primary);
+    }
+    
+    .stat-item.video-stat:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(26, 95, 122, 0.2);
+      background: linear-gradient(135deg, #e9ecef, #f8f9fa);
+      border-color: var(--primary);
+    }
+
+    .pdf-section {
+      margin-bottom: 40px;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 25px;
+      border-radius: 15px;
+      border-right: 5px solid var(--secondary);
+      scroll-margin-top: 20px;
+      transition: background-color 0.5s ease, box-shadow 0.3s ease;
+    }
+    
+    .pdf-section.highlight-pdf {
+      background: linear-gradient(135deg, #fff3d6, #fff);
+      box-shadow: 0 10px 30px rgba(249, 199, 79, 0.3);
+    }
+
+    .section-title-small {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pdf-card {
+      display: flex;
+      align-items: center;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      gap: 25px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(87, 197, 182, 0.2);
+    }
+
+    .pdf-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      border-color: var(--secondary);
+    }
+
+    .pdf-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--gradient);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .pdf-info {
+      flex: 1;
+    }
+
+    .pdf-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .pdf-info p {
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .pdf-meta {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(26, 95, 122, 0.08);
+      padding: 8px 15px;
+      border-radius: 50px;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .pdf-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gradient);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .pdf-download:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(26, 95, 122, 0.3);
+    }
+
+    /* رابط خارجي */
+    .pdf-external-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--book-gradient);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .pdf-external-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(42, 157, 143, 0.4);
+    }
+
+    /* ===== قسم الفيديوهات ===== */
+    .videos-section {
+      margin-bottom: 40px;
+      scroll-margin-top: 20px;
+      transition: background-color 0.5s ease;
+    }
+    
+    .videos-section.highlight-videos {
+      background-color: rgba(26, 95, 122, 0.05);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid rgba(87, 197, 182, 0.2);
+    }
+
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      border-color: var(--secondary);
+    }
+
+    .video-thumbnail {
+      height: 180px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #1a5f7a;
+    }
+
+    .video-thumbnail::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      transition: background 0.3s ease;
+    }
+
+    .video-card:hover .video-thumbnail::before {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .video-play-btn {
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: var(--primary);
+      position: relative;
+      z-index: 2;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .video-card:hover .video-play-btn {
+      transform: scale(1.1);
+      background: white;
+      color: var(--secondary);
+    }
+
+    .video-info {
+      padding: 20px;
+    }
+
+    .video-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .video-info p {
+      color: #666;
+      margin-bottom: 15px;
+      font-size: 0.95rem;
+    }
+
+    .video-duration {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(87, 197, 182, 0.1);
+      padding: 5px 12px;
+      border-radius: 50px;
+      color: var(--primary);
+      font-size: 0.85rem;
+    }
+
+    /* ===== بطاقة موقع الحفظ المباشر (للمستوى المتقدم) ===== */
+    .external-site-section {
+      margin-bottom: 40px;
+      padding: 25px;
+      background: linear-gradient(145deg, #fef9e7, #fff9e6);
+      border-radius: 20px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 15px 25px rgba(249, 199, 79, 0.2);
+    }
+
+    .external-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .external-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(145deg, #f9c74f, #fbb13c);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 48px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 20px rgba(249, 199, 79, 0.4);
+    }
+
+    .external-card h3 {
+      font-size: 1.8rem;
+      color: var(--dark);
+      margin-bottom: 15px;
+    }
+
+    .external-card p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 25px;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    .external-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      background: var(--book-gradient);
+      color: white;
+      padding: 18px 40px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.3rem;
+      box-shadow: 0 10px 25px rgba(42, 157, 143, 0.4);
+      transition: all 0.4s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .external-btn i {
+      font-size: 1.6rem;
+    }
+
+    .external-btn:hover {
+      transform: scale(1.05) translateY(-5px);
+      box-shadow: 0 15px 35px rgba(42, 157, 143, 0.6);
+      background: linear-gradient(135deg, #248277, #2a9d8f);
+    }
+
+    .back-to-levels-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gradient);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .back-to-levels-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(26, 95, 122, 0.2);
+    }
+
+    /* قسم النص الطويل للمستوى المتقدم */
+    .advanced-text-section {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+      border-right: 5px solid var(--accent);
+    }
+
+    .advanced-text-section h3 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .advanced-text-section p {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .advanced-text-section ul {
+      list-style: none;
+      padding-right: 0;
+    }
+
+    .advanced-text-section li {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      padding-right: 30px;
+      position: relative;
+    }
+
+    .advanced-text-section li i {
+      color: var(--accent);
+      position: absolute;
+      right: 0;
+      top: 5px;
+    }
+
+    /* نافذة الدعم المنبثقة (مودال) بدون تمرير */
+    .support-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .support-modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .support-modal {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      border-radius: 25px;
+      padding: 30px 25px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+      position: relative;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+      border-top: 8px solid var(--support);
+      overflow: hidden;
+      max-height: none;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      font-size: 22px;
+      color: #aaa;
+      cursor: pointer;
+      transition: color 0.2s;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f1f1f1;
+    }
+
+    .modal-close:hover {
+      color: var(--dark);
+      background: #e5e5e5;
+    }
+
+    .modal-icon {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-icon i {
+      font-size: 3.5rem;
+      color: var(--support);
+      background: rgba(233, 183, 65, 0.1);
+      padding: 12px;
+      border-radius: 100px;
+    }
+
+    .support-modal h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 5px;
+      text-align: center;
+    }
+
+    .reasons-list {
+      background: #f9fafc;
+      padding: 15px 20px;
+      border-radius: 18px;
+      margin: 20px 0 25px;
+      list-style: none;
+    }
+
+    .reasons-list li {
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #444;
+      font-size: 1rem;
+    }
+
+    .reasons-list li i {
+      color: var(--support);
+      font-size: 1.2rem;
+      margin-top: 2px;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .reasons-list li strong {
+      color: var(--dark);
+    }
+
+    .support-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .support-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 16px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .support-button.paypal {
+      background: #00457C;
+      color: white;
+    }
+
+    .support-button.paypal:hover {
+      background: #00315c;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px rgba(0, 69, 124, 0.2);
+    }
+
+    .support-button.patreon {
+      background: #F96854;
+      color: white;
+    }
+
+    .support-button.patreon:hover {
+      background: #e55542;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px rgba(249, 104, 84, 0.2);
+    }
+
+    .support-button i {
+      font-size: 1.8rem;
+    }
+
+    /* الفوتر */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 50px 20px 30px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .copyright {
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+    }
+
+    /* تصميم متجاوب */
+    @media (max-width: 768px) {
+      .memorize-header h1 { font-size: 2rem; }
+      .nav-buttons { flex-direction: column; align-items: center; }
+      .nav-btn { width: 100%; max-width: 300px; }
+      .levels-container { grid-template-columns: 1fr; }
+      .pdf-card { flex-direction: column; text-align: center; }
+      .pdf-meta { justify-content: center; }
+      .external-btn { font-size: 1.1rem; padding: 15px 25px; }
+      .stat-item { font-size: 0.9rem; padding: 10px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======= الصفحة الرئيسية للمستويات ======= -->
+  <div id="levels-wrapper" class="levels-wrapper">
+    <header class="memorize-header">
+      <div class="header-content">
+        <div class="quran-icon"><i class="fas fa-book-open"></i></div>
+        <h1>برنامج <span class="highlight">حفظ القرآن الكريم</span></h1>
+        <p class="memorize-subtitle">مسار متكامل لحفظ القرآن الكريم مع المراجعة والتجويد</p>
+        <div id="random-verse" style="margin-top:15px; font-style:italic; font-size:1.1rem; opacity:0.8;"></div>
+      </div>
+    </header>
+
+    <div class="nav-buttons">
+      <a href="index.html" class="nav-btn secondary" onclick="handleNavigation(event, this)"><i class="fas fa-home"></i>العودة للرئيسية</a>
+      <!-- زر الدعم المادي (يفتح المودال) -->
+      <a href="#" class="nav-btn support-btn" onclick="openSupportModal(event)">
+        <i class="fas fa-hand-holding-usd"></i> ادعم المنصة
+      </a>
+    </div>
+
+    <div class="memorize-container">
+      <h2 class="section-title">مستويات برنامج التحفيظ</h2>
+      <div class="levels-container">
+        <!-- المستوى 1 -->
+        <div class="level-card">
+          <div class="level-icon"><i class="fas fa-seedling"></i></div>
+          <h3>المستوى الأول</h3>
+          <p class="level-desc">المستوى الأول: دراسة التجويد من متن تحفة الأطفال</p>
+          <div class="level-stats">
+            <div class="stat"><span class="stat-number">1</span><span class="stat-label">متن</span></div>
+            <div class="stat"><span class="stat-number">2:27h</span><span class="stat-label">المدة</span></div>
+            <div class="stat"><span class="stat-number">مبتدئ</span><span class="stat-label">المستوى</span></div>
+          </div>
+          <button class="memorize-btn" onclick="showLevelDetail(1, event)">
+            <i class="fas fa-play"></i> ابدأ الدراسة
+          </button>
+        </div>
+        <!-- المستوى 2 -->
+       <!-- <div class="level-card">
+          <div class="level-icon"><i class="fas fa-tree"></i></div>
+          <h3>المستوى الثاني</h3>
+          <p class="level-desc">المستوى الثاني: دراسة التجويد من متن الجزرية</p>
+          <div class="level-stats">
+            <div class="stat"><span class="stat-number">1</span><span class="stat-label">متن</span></div>
+            <div class="stat"><span class="stat-number">4:48h</span><span class="stat-label">المدة</span></div>
+            <div class="stat"><span class="stat-number">متوسط</span><span class="stat-label">المستوى</span></div>
+          </div>
+          <button class="memorize-btn" onclick="showLevelDetail(2, event)">
+            <i class="fas fa-play"></i> ابدأ الدراسة
+          </button>
+        </div>-->
+        <!-- المستوى 3 -->
+        <div class="level-card">
+          <div class="level-icon"><i class="fas fa-mountain"></i></div>
+          <h3>المستوى المتقدم</h3>
+          <p class="level-desc">المستوى المتقدم: البدء في حفظ القرآن الكريم</p>
+          <div class="level-stats">
+            <div class="stat"><span class="stat-number">60</span><span class="stat-label">حزب</span></div>
+            <div class="stat"><span class="stat-number">??</span><span class="stat-label">المدة</span></div>
+            <div class="stat"><span class="stat-number">متقدم</span><span class="stat-label">المستوى</span></div>
+          </div>
+          <button class="memorize-btn" onclick="showLevelDetail(3, event)">
+            <i class="fas fa-play"></i> ابدأ الحفظ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <!-- زر الدعم المادي في الفوتر (يفتح المودال) -->
+      <div style="margin-bottom: 30px;">
+        <a href="#" onclick="openSupportModal(event)" style="display: inline-flex; align-items: center; gap: 10px; background: var(--support); color: var(--dark); padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1.1rem; transition: all 0.3s ease;">
+          <i class="fas fa-hand-holding-usd"></i> ادعم المنصة
+        </a>
+      </div>
+      <div class="copyright">© 2026 منصة أمجاد الأمة</div>
+    </footer>
+  </div>
+
+  <!-- ======= صفحة تفاصيل المستوى (تظهر بدلاً من الصفحة الرئيسية) ======= -->
+  <div id="level-detail-page" class="level-detail-page">
+    <!-- المحتوى يتم حقنه بواسطة JavaScript -->
+  </div>
+
+  <!-- ======= مودال الدعم المادي (الأسباب وزران) بدون تمرير ======= -->
+  <div id="supportModal" class="support-modal-overlay">
+    <div class="support-modal">
+      <div class="modal-close" onclick="closeSupportModal()"><i class="fas fa-times"></i></div>
+      <div class="modal-icon"><i class="fas fa-hand-holding-heart"></i></div>
+      <h2>للدعم</h2>
+      
+      <ul class="reasons-list">
+        <li><i class="fas fa-check-circle"></i> <strong>مساعدتي على طلب العلم الشرعي ونشر الخير</strong></li>
+        <li><i class="fas fa-check-circle"></i> <strong>دعمي شخصيا ماديا</strong></li>
+      </ul>
+
+      <div class="support-buttons">
+        <a href="https://www.paypal.com/paypalme/YFitraAwakeningY" target="_blank" class="support-button paypal">
+          <i class="fab fa-paypal"></i> باي بال (PayPal)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // -------------------------------------------------------------
+    //  بيانات كل مستوى - تم تعديل المستوى 1 و 2 ليحتويان على روابط PDF خارجية
+    // -------------------------------------------------------------
+    const levelContent = {
+      1: { // المستوى المبتدئ
+        title: 'المستوى المبتدئ - التجويد 1',
+        description: 'دراسة متن تحفة الأطفال.',
+        pdf: {
+          title: 'الشرح الوجيز على تحفة الأطفال',
+          description: 'متن تحفة الأطفال في علم التجويد للإمام الجمزوري.',
+          filename: 'تحفة_الأطفال.pdf',
+          url: 'https://drive.google.com/file/d/17sShuE-OXfZDmECKR7Ts_fL1KX15MAS9/view' // رابط خارجي بدلاً من تحميل PDF
+        },
+        videos: [
+          { title: 'الجزء الأول', duration: '1:50:57', description: 'شرح تحفة الأطفال الجزء الأول', youtubeId: 'qzYkDEumMso' },
+          { title: 'الجزء الثاني', duration: '1:36:24', description: 'شرح تحفة الأطفال الجزء الثاني', youtubeId: 'Sc6dMGtr0jI' },
+        ]
+      },
+      2: { // المستوى المتوسط
+        title: 'المستوى المتوسط - التجويد 2',
+        description: 'دراسة متن الجزرية في التجويد.',
+        pdf: {
+          title: 'الشرح الوجيز على منظومة الجزرية',
+          description: 'المقدمة الجزرية للإمام ابن الجزري.',
+          filename: 'الجزرية.pdf',
+          url: 'https://drive.google.com/file/d/1V98WPGugYS8FWuTPKtO-UhiOBJ9oUFN_/view' // رابط خارجي بدلاً من تحميل PDF
+        },
+        videos: [
+          { title: 'الجزء الأول', duration: '1:32:43', description: 'شرح الجزرية الجزء الأول', youtubeId: 'Cn1xWe4lap4' },
+          { title: 'الجزء الثاني', duration: '1:37:25', description: 'شرح الجزرية الجزء الثاني', youtubeId: 'B6wX75JDnKI' },
+          { title: 'الجزء الثالث', duration: '1:38:32', description: 'شرح الجزرية الجزء الثالث', youtubeId: 'fyX9XoL88YU' }
+        ]
+      },
+      3: { // المستوى المتقدم
+        title: 'المستوى المتقدم - حفظ القرآن الكريم',
+        description: 'برنامج لحفظ كتاب الله تعالى مع خطط مرتبة.',
+        externalSite: {
+          title: 'منصة تلاوة للحفظ المباشر',
+          description: 'انتقل إلى موقع تلاوة التفاعلي، حيث يمكنك الاستماع، التكرار، وتسجيل الحفظ. يحتوي على أكثر من 20 قارئ وتفسير مبسط.',
+          buttonText: 'ابدأ الحفظ الآن',
+          buttonIcon: 'fa-book-open',
+          url: 'https://new.maqraa.sa/'
+        }
+      }
+    };
+
+    // عناصر الصفحات
+    const levelsWrapper = document.getElementById('levels-wrapper');
+    const detailPage = document.getElementById('level-detail-page');
+
+    // دوال التمرير - جديدة
+    function scrollToPDF() {
+      const pdfSection = document.querySelector('.pdf-section');
+      if (pdfSection) {
+        pdfSection.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start' 
+        });
+        
+        pdfSection.classList.add('highlight-pdf');
+        setTimeout(() => {
+          pdfSection.classList.remove('highlight-pdf');
+        }, 1000);
+      }
+    }
+
+    function scrollToVideos() {
+      const videosSection = document.querySelector('.videos-section');
+      if (videosSection) {
+        videosSection.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start' 
+        });
+        
+        videosSection.classList.add('highlight-videos');
+        setTimeout(() => {
+          videosSection.classList.remove('highlight-videos');
+        }, 1000);
+      }
+    }
+
+    // دالة فتح رابط PDF
+    function openPDF(url) {
+      if (url) {
+        window.open(url, '_blank');
+      }
+    }
+
+    // دالة الحصول على صورة مصغرة لليوتيوب مع عدة خيارات احتياطية
+    function getYouTubeThumbnailUrl(videoId) {
+    /*  return `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`; */
+    }
+
+    // دالة عرض تفاصيل المستوى - محدثة لإدارة التاريخ
+    function showLevelDetail(levelId, event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      
+      const level = levelContent[levelId];
+      if (!level) return;
+
+      // إخفاء صفحة المستويات وإظهار صفحة التفاصيل
+      levelsWrapper.style.display = 'none';
+      detailPage.style.display = 'block';
+
+      // إضافة حالة جديدة في تاريخ التصفح عند فتح صفحة التفاصيل
+      history.pushState({page: 'levelDetail', levelId: levelId}, '', window.location.pathname);
+
+      let detailHTML = '';
+
+      // ---- المستوى المبتدئ والمتوسط (فيديوهات + PDF) ----
+      if (levelId === 1 || levelId === 2) {
+        let videosHTML = '';
+        const videosCount = level.videos ? level.videos.length : 0;
+        
+        if (level.videos && level.videos.length > 0) {
+          videosHTML = `
+            <div class="videos-grid">
+              ${level.videos.map((video, index) => `
+                <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=${video.youtubeId}', '_blank')">
+                  <div class="video-thumbnail" style="background-image: url('${getYouTubeThumbnailUrl(video.youtubeId)}');">
+                    <div class="video-play-btn"><i class="fas fa-play-circle"></i></div>
+                  </div>
+                  <div class="video-info">
+                    <h3>الدرس ${index+1}: ${video.title}</h3>
+                    <p>${video.description}</p>
+                    <span class="video-duration"><i class="fas fa-clock"></i> ${video.duration}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          videosHTML = `<div style="text-align:center; padding:40px; background:#f8f9fa; border-radius:15px;"><i class="fas fa-video-slash" style="font-size:3rem;color:#ccc;"></i><h3 style="color:#666;">الدروس قيد الإعداد</h3></div>`;
+        }
+
+        // تحديد نص وإيقونة الزر بناءً على وجود url أو filepath
+        let pdfButtonHTML = '';
+        let pdfIcon = 'fa-download';
+        let pdfText = 'تحميل الملف الآن';
+        let pdfAction = '';
+
+        if (level.pdf.url) {
+          pdfButtonHTML = `
+            <a href="${level.pdf.url}" target="_blank" class="pdf-external-link" onclick="event.stopPropagation()">
+              <i class="fas fa-external-link-alt"></i> قراءة
+            </a>
+          `;
+          pdfIcon = 'fa-external-link-alt';
+          pdfText = 'ملف PDF - قراءة';
+          pdfAction = `openPDF('${level.pdf.url}')`;
+        } else {
+          pdfButtonHTML = `
+            <a href="${level.pdf.filepath}" download="${level.pdf.filename}" class="pdf-download">
+              <i class="fas fa-download"></i> تحميل الملف الآن
+            </a>
+          `;
+          pdfIcon = 'fa-download';
+          pdfText = 'ملف PDF للتحميل';
+          pdfAction = `window.open('${level.pdf.filepath}', '_blank')`;
+        }
+
+        detailHTML = `
+          <button class="back-to-levels-btn" onclick="goBackToLevels(event)">
+            <i class="fas fa-arrow-right"></i> العودة إلى المستويات
+          </button>
+          <div class="detail-header">
+            <h2>${level.title}</h2>
+            <p>${level.description}</p>
+          </div>
+          
+          <!-- إحصائيات المحتوى (PDF + فيديوهات) - جديدة -->
+          <div class="content-stats">
+            <div class="stat-item pdf-stat" onclick="${pdfAction}" style="cursor: pointer;">
+              <i class="fas ${pdfIcon}"></i>
+              <span>${pdfText}</span>
+            </div>
+            <div class="stat-item video-stat" onclick="scrollToVideos()" style="cursor: pointer;">
+              <i class="fas fa-video"></i>
+              <span>${videosCount} ${videosCount === 1 ? 'فيديو' : 'فيديوهات'}</span>
+            </div>
+          </div>
+          
+          <!-- قسم PDF -->
+          <div class="pdf-section">
+            <h3 class="section-title-small"><i class="fas fa-file-pdf"></i> المادة الدراسية (PDF)</h3>
+            <div class="pdf-card">
+              <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+              <div class="pdf-info">
+                <h3>${level.pdf.title}</h3>
+                <p>${level.pdf.description}</p>
+                <div class="pdf-meta">
+                  <!-- تم إزالة meta-item المتعلقة بالحجم والصفحات -->
+                </div>
+                ${pdfButtonHTML}
+              </div>
+            </div>
+          </div>
+          
+          <!-- قسم الفيديوهات -->
+          <div class="videos-section">
+            <h3 class="section-title-small"><i class="fas fa-video"></i> دروس الفيديو المصورة</h3>
+            ${videosHTML}
+          </div>
+          
+          <div style="text-align:center; margin-top:30px;">
+            <button class="back-to-levels-btn" onclick="goBackToLevels(event)">
+              <i class="fas fa-arrow-right"></i> العودة إلى المستويات
+            </button>
+          </div>
+        `;
+      }
+
+      // ---- المستوى المتقدم ----
+      if (levelId === 3) {
+        detailHTML = `
+          <button class="back-to-levels-btn" onclick="goBackToLevels(event)">
+            <i class="fas fa-arrow-right"></i> العودة إلى المستويات
+          </button>
+          <div class="detail-header">
+            <h2>${level.title}</h2>
+            <p>${level.description}</p>
+          </div>            
+
+          <!-- قسم روابط إضافية: مواقع حفظ القرآن -->
+          <div style="margin-bottom:40px;">
+            <h3 class="section-title-small"><i class="fas fa-link"></i> المواقع الضرورية في رحلتك لحفظ القرآن الكريم</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:20px;">
+              
+              <div style="background:white; border-radius:15px; padding:20px; box-shadow:0 5px 15px rgba(0,0,0,0.05); border:1px solid #e0e0e0;">
+                <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px;">
+                  <div style="width:50px; height:50px; background:linear-gradient(135deg, #1e3c72, #2a5298); border-radius:12px; display:flex; align-items:center; justify-content:center; color:white; font-size:24px;">
+                    <i class="fas fa-calendar-check"></i>
+                  </div>
+                  <div>
+                    <h4 style="color:var(--primary); font-size:1.2rem;">خطط زمنية لحفظ القرآن الكريم</h4>
+                    <p style="color:#666; font-size:0.9rem;">خطط زمنية متعددة</p>
+                  </div>
+                </div>
+                <p style="color:#555; margin-bottom:15px;">تختار البرنامج المناسب لك سواء الحفظ في سنتين أو سنة أو أقل أو أكثر</p>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="background:#e8f5e9; color:#2e7d32; padding:5px 10px; border-radius:20px; font-size:0.8rem;">
+                    <i class="fas fa-check"></i> مجاني
+                  </span>
+                  <a href="https://quranlives.com/" target="_blank" onclick="handleExternalLink(event, this)" style="background:var(--gradient); color:white; padding:8px 20px; border-radius:50px; text-decoration:none; font-weight:600; font-size:0.9rem;">
+                    زيارة <i class="fas fa-external-link-alt" style="margin-right:5px;"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div style="background:white; border-radius:15px; padding:20px; box-shadow:0 5px 15px rgba(0,0,0,0.05); border:1px solid #e0e0e0;">
+                <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px;">
+                  <div style="width:50px; height:50px; background:linear-gradient(135deg, #0b8793, #36096d); border-radius:12px; display:flex; align-items:center; justify-content:center; color:white; font-size:24px;">
+                    <i class="fas fa-microphone"></i>
+                  </div>
+                  <div>
+                    <h4 style="color:var(--primary); font-size:1.2rem;">المقرأة</h4>
+                    <p style="color:#666; font-size:0.9rem;">لإختبار التلاوة</p>
+                  </div>
+                </div>
+                <p style="color:#555; margin-bottom:15px;">تقوم بالقراءة على شخص حافظ للقرآن الكريم ويصحح لك الأخطاء بالمجان</p>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="background:#e3f2fd; color:#0d47a1; padding:5px 10px; border-radius:20px; font-size:0.8rem;">
+                    <i class="fas fa-video"></i> مباشر
+                  </span>
+                  <a href="https://new.maqraa.sa/" target="_blank" onclick="handleExternalLink(event, this)" style="background:var(--gradient); color:white; padding:8px 20px; border-radius:50px; text-decoration:none; font-weight:600; font-size:0.9rem;">
+                    زيارة <i class="fas fa-external-link-alt" style="margin-right:5px;"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- زر الدعم داخل صفحة التفاصيل (يفتح المودال) -->
+          <div style="text-align:center; margin:40px 0 20px;">
+            <a href="#" onclick="openSupportModal(event)" style="display: inline-flex; align-items: center; gap: 15px; background: var(--support); color: var(--dark); padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1.2rem; box-shadow: 0 5px 15px rgba(233, 183, 65, 0.4); transition: all 0.3s ease;">
+              <i class="fas fa-hand-holding-usd fa-lg"></i> ادعم المنصة
+            </a>
+          </div>
+
+          <div style="text-align:center; margin-top:30px;">
+            <button class="back-to-levels-btn" onclick="goBackToLevels(event)">
+              <i class="fas fa-arrow-right"></i> العودة إلى المستويات
+            </button>
+          </div>
+        `;
+      }
+
+      detailPage.innerHTML = detailHTML;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // العودة إلى صفحة المستويات - محدثة لإدارة التاريخ
+    function goBackToLevels(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      
+      levelsWrapper.style.display = 'block';
+      detailPage.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // استبدال الحالة الحالية في التاريخ بدلاً من إضافة حالة جديدة
+      history.replaceState({page: 'levels'}, '', window.location.pathname);
+    }
+
+    // وظائف المودال
+    function openSupportModal(e) {
+      e.preventDefault();
+      document.getElementById('supportModal').classList.add('active');
+    }
+    function closeSupportModal() {
+      document.getElementById('supportModal').classList.remove('active');
+    }
+    // إغلاق المودال عند الضغط على الخلفية
+    document.getElementById('supportModal').addEventListener('click', function(e) {
+      if(e.target === this) closeSupportModal();
+    });
+
+    // دالة معالجة التنقل للروابط الخارجية مع تأثير fade-out
+    function handleNavigation(event, element) {
+      event.preventDefault();
+      const href = element.getAttribute('href');
+      
+      if (href && href !== '#') {
+        document.body.classList.add('fade-out');
+        
+        setTimeout(() => {
+          window.location.href = href;
+        }, 350);
+      }
+    }
+
+    // دالة معالجة الروابط الخارجية في صفحة التفاصيل
+    function handleExternalLink(event, element) {
+      event.preventDefault();
+      const href = element.getAttribute('href');
+      
+      if (href && href !== '#') {
+        document.body.classList.add('fade-out');
+        
+        setTimeout(() => {
+          window.open(href, '_blank');
+          document.body.classList.remove('fade-out');
+        }, 350);
+      }
+    }
+
+    // تأثيرات الظهور للبطاقات
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.level-card');
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 100 + (index * 100));
+      });
+
+      // آية قرآنية عشوائية
+      const quranVerses = [
+        "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+        "وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ",
+      ];
+      const randomVerse = quranVerses[Math.floor(Math.random() * quranVerses.length)];
+      const verseEl = document.getElementById('random-verse');
+      if (verseEl) verseEl.innerHTML = `"${randomVerse}"`;
+
+      // ===== التأكد من العودة إلى أعلى الصفحة عند التحميل =====
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      
+      // تعيين الحالة الأولية للتاريخ
+      history.replaceState({page: 'levels'}, '', window.location.pathname);
+    });
+
+    // إضافة مستمع حدث للتعامل مع زر الرجوع في المتصفح
+    window.addEventListener('popstate', function(event) {
+      // التحقق من الصفحة الظاهرة حالياً
+      if (detailPage.style.display === 'block') {
+        // إذا كانت صفحة التفاصيل ظاهرة، نعود إلى صفحة المستويات
+        levelsWrapper.style.display = 'block';
+        detailPage.style.display = 'none';
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      }
+      // إذا كانت صفحة المستويات ظاهرة، ندع المتصفح يتعامل بشكل طبيعي
+    });
+
+    window.startLevel = function(level) {
+      showLevelDetail(level);
+    };
+
+    // ===== وظائف العودة إلى الأعلى وإدارة التمرير =====
+    (function() {
+      // معالجة الروابط الخارجية مع تأثير fade-out
+      const links = document.querySelectorAll('a:not([href^="#"]):not([href="#"])');
+      
+      links.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          // نتأكد أنه رابط خارجي أو صفحة أخرى (وليس مجرد جافاسكريبت)
+          if (href && !href.startsWith('#') && !href.startsWith('javascript:') && !this.classList.contains('support-btn') && !this.onclick) {
+            e.preventDefault();
+            // نخفت الجسم
+            document.body.classList.add('fade-out');
+            
+            // بعد انتهاء الانتقال نذهب للصفحة الجديدة
+            setTimeout(() => {
+              window.location.href = href;
+            }, 350);
+          }
+        });
+      });
+
+      // عند تحميل الصفحة (بما في ذلك العودة باستخدام زر العودة)
+      window.addEventListener('pageshow', function(event) {
+        document.body.classList.remove('fade-out');
+        
+        // التمرير إلى الأعلى بشكل فوري
+        window.scrollTo({
+          top: 0,
+          behavior: 'instant'
+        });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      });
+
+      // معالجة الروابط الداخلية (الهاش) بشكل سلس
+      document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const target = document.querySelector(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // تعطيل استعادة موقع التمرير التلقائي من المتصفح
+      if (history.scrollRestoration) {
+        history.scrollRestoration = 'manual';
+      }
+    })();
+  </script>
+</body>
+</html>

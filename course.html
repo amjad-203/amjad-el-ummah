@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>أمجاد الأمة</title>
+  <link rel="shortcut icon" type="X-icon" href="Logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* جميع الأنماط تبقى كما هي */
+    :root {
+      --primary: #1a5f7a;
+      --secondary: #57c5b6;
+      --accent: #f9c74f;
+      --light: #f8f9fa;
+      --dark: #0f2027;
+      --success: #2a9d8f;
+      --support: #e9b741;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --gradient: linear-gradient(135deg, #1a5f7a 0%, #57c5b6 100%);
+      --gradient-dark: linear-gradient(135deg, #0f2027 0%, #203a43 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+      color: #333;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .page-header {
+      background: var(--gradient-dark);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      border-radius: 20px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%231a5f7a' fill-opacity='0.08' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.6;
+    }
+
+    .page-header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .highlight {
+      color: var(--accent);
+      position: relative;
+      display: inline-block;
+    }
+
+    .highlight::after {
+      content: "";
+      position: absolute;
+      bottom: 5px;
+      right: 0;
+      width: 100%;
+      height: 10px;
+      background-color: rgba(249, 199, 79, 0.3);
+      z-index: -1;
+      border-radius: 4px;
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .support-btn {
+      background: var(--support);
+      color: var(--dark);
+      border: 2px solid var(--support);
+    }
+
+    .support-btn:hover {
+      background: #d4a617;
+      color: var(--dark);
+    }
+
+    .levels-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      padding: 25px 30px;
+      margin-bottom: 25px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: all 0.4s ease;
+      border-right: 5px solid var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 0;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .card:hover::before {
+      opacity: 0.02;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 1;
+      cursor: pointer;
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      pointer-events: auto;
+    }
+
+    .card-icon:hover {
+      transform: scale(1.1);
+      background: var(--gradient-dark);
+    }
+
+    .close-section-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(26, 95, 122, 0.1);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 15px;
+      width: fit-content;
+      border: 1px solid rgba(26, 95, 122, 0.2);
+    }
+
+    .close-section-btn:hover {
+      background: rgba(26, 95, 122, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .card-desc {
+      color: #555;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      line-height: 1.7;
+    }
+
+    .links {
+      display: none;
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .link-item {
+      background: rgba(26, 95, 122, 0.05);
+      margin-bottom: 12px;
+      padding: 15px 20px;
+      border-radius: 10px;
+      border-right: 3px solid var(--secondary);
+      transition: all 0.3s ease;
+      pointer-events: auto;
+    }
+
+    .link-item:hover {
+      background: rgba(26, 95, 122, 0.1);
+      transform: translateX(-5px);
+    }
+
+    .link-item a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .link-item a:hover {
+      color: var(--primary);
+    }
+
+    .link-icon {
+      color: var(--success);
+      font-size: 18px;
+    }
+
+    .card.active {
+      border-right-color: var(--accent);
+    }
+
+    .card.active .card-icon {
+      transform: rotate(180deg);
+    }
+
+    .detail-page {
+      display: none;
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+    }
+
+    .detail-header {
+      background: var(--gradient-dark);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .detail-header h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .detail-header p {
+      opacity: 0.9;
+    }
+
+    .content-stats {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-radius: 60px;
+      padding: 12px 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border: 1px solid rgba(26, 95, 122, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .stat-item i {
+      font-size: 1.4rem;
+    }
+    
+    .stat-item.pdf-stat {
+      cursor: pointer;
+    }
+    
+    .stat-item.pdf-stat i {
+      color: #d32f2f;
+    }
+    
+    .stat-item.pdf-stat:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(211, 47, 47, 0.15);
+      background: linear-gradient(135deg, #fff0f0, #f8f9fa);
+      border-color: #d32f2f;
+    }
+    
+    .stat-item.video-stat {
+      cursor: pointer;
+    }
+    
+    .stat-item.video-stat i {
+      color: var(--primary);
+    }
+    
+    .stat-item.video-stat:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(26, 95, 122, 0.2);
+      background: linear-gradient(135deg, #e9ecef, #f8f9fa);
+      border-color: var(--primary);
+    }
+    
+    .pdf-highlight-card {
+      background: linear-gradient(135deg, #fff9e6, #fff);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(249, 199, 79, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      scroll-margin-top: 20px;
+      transition: background-color 0.5s ease, box-shadow 0.3s ease;
+    }
+    
+    .pdf-highlight-card.highlight-pdf {
+      background: linear-gradient(135deg, #fff3d6, #fff);
+      box-shadow: 0 10px 30px rgba(249, 199, 79, 0.3);
+    }
+    
+    .pdf-highlight-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--gradient);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: white;
+    }
+    
+    .pdf-highlight-content {
+      flex: 1;
+    }
+    
+    .pdf-highlight-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+    
+    .pdf-highlight-content p {
+      color: #666;
+      margin-bottom: 15px;
+    }
+    
+    .pdf-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gradient);
+      color: white;
+      padding: 14px 30px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(26, 95, 122, 0.3);
+      border: none;
+      cursor: pointer;
+    }
+    
+    .pdf-download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(26, 95, 122, 0.4);
+    }
+    
+    .videos-showcase {
+      margin-top: 30px;
+      scroll-margin-top: 20px;
+      transition: background-color 0.5s ease;
+    }
+    
+    .videos-showcase.highlight-videos {
+      background-color: rgba(26, 95, 122, 0.05);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    
+    .videos-showcase h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .videos-showcase h3 i {
+      color: var(--accent);
+    }
+    
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    .video-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0,0,0,0.05);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .video-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+    }
+
+    .video-thumbnail {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      position: relative;
+    }
+
+    .video-thumbnail::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      transition: background 0.3s ease;
+    }
+
+    .video-card:hover .video-thumbnail::before {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .video-play-btn {
+      position: relative;
+      z-index: 2;
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: var(--primary);
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .video-card:hover .video-play-btn {
+      transform: scale(1.1);
+      background: white;
+      color: var(--secondary);
+    }
+
+    .video-info {
+      padding: 20px;
+    }
+
+    .video-info h3 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    .video-info p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .video-duration {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(249, 199, 79, 0.1);
+      color: #b37700;
+      padding: 8px 15px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    
+    .video-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--primary);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      z-index: 5;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-radius: 25px;
+      margin: 30px 0;
+    }
+    
+    .empty-state i {
+      font-size: 5rem;
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+    
+    .empty-state h3 {
+      color: #666;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    
+    .empty-state p {
+      color: #888;
+    }
+
+    .back-to-levels {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gradient);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 700;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .back-to-levels:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 25px rgba(26, 95, 122, 0.25);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 30px;
+      color: #666;
+      font-size: 0.9rem;
+      border-top: 1px solid #eee;
+    }
+
+    .support-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .support-modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .support-modal {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      border-radius: 25px;
+      padding: 30px 25px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+      position: relative;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+      border-top: 8px solid var(--support);
+      overflow: hidden;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      font-size: 22px;
+      color: #aaa;
+      cursor: pointer;
+      transition: color 0.2s;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f1f1f1;
+    }
+
+    .modal-close:hover {
+      color: var(--dark);
+      background: #e5e5e5;
+    }
+
+    .modal-icon {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-icon i {
+      font-size: 3.5rem;
+      color: var(--support);
+      background: rgba(233, 183, 65, 0.1);
+      padding: 12px;
+      border-radius: 100px;
+    }
+
+    .support-modal h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 5px;
+      text-align: center;
+    }
+
+    .modal-sub {
+      text-align: center;
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .reasons-list {
+      background: #f9fafc;
+      padding: 15px 20px;
+      border-radius: 18px;
+      margin-bottom: 25px;
+      list-style: none;
+    }
+
+    .reasons-list li {
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #444;
+      font-size: 1rem;
+    }
+
+    .reasons-list li i {
+      color: var(--support);
+      font-size: 1.2rem;
+      margin-top: 2px;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .reasons-list li strong {
+      color: var(--dark);
+    }
+
+    .support-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .support-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 16px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .support-button.paypal {
+      background: #00457C;
+      color: white;
+    }
+
+    .support-button.paypal:hover {
+      background: #00315c;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px rgba(0, 69, 124, 0.2);
+    }
+
+    .support-button i {
+      font-size: 1.8rem;
+    }
+
+    @media (max-width: 768px) {
+      .page-header h1 { font-size: 2rem; }
+      .card h2 { font-size: 1.4rem; }
+      .card-icon { width: 40px; height: 40px; font-size: 16px; }
+      .support-modal { padding: 25px 20px; }
+      .support-button { font-size: 1rem; padding: 14px; }
+      .pdf-highlight-card { flex-direction: column; text-align: center; }
+      .stat-item { font-size: 0.9rem; padding: 10px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- صفحة المستويات (الصفحة الرئيسية) -->
+    <div id="levels-page">
+      <header class="page-header">
+        <h1>الخطة الدراسية <span class="highlight">لمنصة أمجاد الأمة</span></h1>
+        <p>تعلم العلم الشرعي على منهج أهل السنة والجماعة، وتحصين المسلم من الأفكار الضالة</p>
+        <div class="header-buttons">
+          <a href="#" class="back-btn" onclick="goBackToHome(event)">
+            <i class="fas fa-arrow-right"></i>
+            العودة للصفحة الرئيسية
+          </a>
+          <a href="#" class="back-btn support-btn" onclick="openSupportModal(event)">
+            <i class="fas fa-hand-holding-usd"></i> ادعم المنصة
+          </a>
+        </div>
+      </header>
+
+      <!-- المستويات -->
+      <div class="levels-container">
+        <!-- المستوى 1 -->
+        <div class="card" id="card1">
+          <div class="card-header" onclick="toggleLinks('card1', event)">
+            <h2><i class="fas fa-book-open" style="margin-left: 10px;"></i> العلوم الشرعية</h2>
+            <div class="card-icon" onclick="toggleLinks('card1', event)">
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+          <p class="card-desc">تعلم العقيدة والفقه والحديث والسنة النبوية وغير ذلك</p>
+          <div class="links" id="links-card1" style="display: none;">
+            <div class="close-section-btn" onclick="closeSection('card1', event)">
+              <i class="fas fa-times"></i> إغلاق القسم
+            </div>
+            <div class="link-item"><a onclick="showDetail('ilm', event)"><span>خلاصة تعظيم العلم</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('aqida', event)"><span>أعلام السنة المنشورة</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('tawheed', event)"><span>كتاب التوحيد</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('fiqh', event)"><span>المقدمة الفقهية الصغرى</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('tafsir', event)"><span>تفسير الفاتحة والحزب الستين</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('arbaeen', event)"><span>الأربعون النووية</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('kabair', event)"><span>الكبائر</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('adab', event)"><span>الآداب العشرة</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('azkar sabah', event)"><span>أذكار الصباح والمساء</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('azkar salah', event)"><span>أذكار بعد الصلوات</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('qasida', event)"><span>قصيدة السير إلى الله والدار الآخرة</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('arjooza', event)"><span>الأرجوزة الميئية</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('quran', event)"><span>مصاحبة القرآن الكريم</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('salah', event)"><span>الخشوع في الصلاة</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('fadael', event)"><span>فضائل الأعمال</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('waswas', event)"><span>الوسواس</span><i class="fas fa-play-circle link-icon"></i></a></div>
+          </div>
+        </div>
+
+        <!-- المستوى 3 -->
+        <div class="card" id="card3">
+          <div class="card-header" onclick="toggleLinks('card3', event)">
+            <h2><i class="fas fa-shield-alt" style="margin-left: 10px;"></i>براهين صحة الإسلام ونقد أشهر الشبهات</h2>
+            <div class="card-icon" onclick="toggleLinks('card3', event)">
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+          <p class="card-desc">الأدلة على صحة الإسلام ورسالة النبي ﷺ</p>
+          <div class="links" id="links-card3" style="display: none;">
+            <div class="close-section-btn" onclick="closeSection('card3', event)">
+              <i class="fas fa-times"></i> إغلاق القسم
+            </div>
+            <div class="link-item"><a onclick="showDetail('burhan', event)"><span>براهين صحة الإسلام ونقد الشبهات</span><i class="fas fa-play-circle link-icon"></i></a></div>
+            <div class="link-item"><a onclick="showDetail('evil', event)"><span>بعض أبواب الشر على الأمة الإسلامية</span><i class="fas fa-play-circle link-icon"></i></a></div>
+          </div>
+        </div>
+
+        <!-- المستوى 4 -->
+        <div class="card" id="card4">
+          <div class="card-header" onclick="toggleLinks('card4', event)">
+            <h2><i class="fas fa-hands-helping" style="margin-left: 10px;"></i>مشروع كل مسلم</h2>
+            <div class="card-icon" onclick="toggleLinks('card4', event)">
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+          <p class="card-desc">طريق نحو نصرة الأمة الإسلامية</p>
+          <div class="links" id="links-card4" style="display: none;">
+            <div class="close-section-btn" onclick="closeSection('card4', event)">
+              <i class="fas fa-times"></i> إغلاق القسم
+            </div>
+            <!-- <div class="link-item"><a onclick="showDetail('adab-dawah', event)"><span>مشروع دعوة</span><i class="fas fa-play-circle link-icon"></i></a></div> -->
+            <div class="link-item"><a onclick="showDetail('afkar', event)"><span>أفكار لمشاريع دعوية</span><i class="fas fa-play-circle link-icon"></i></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحة التفاصيل (تظهر عند النقر على رابط) -->
+    <div id="detail-page" class="detail-page"></div>
+
+    <!-- مودال الدعم المادي -->
+    <div id="supportModal" class="support-modal-overlay">
+      <div class="support-modal">
+        <div class="modal-close" onclick="closeSupportModal()"><i class="fas fa-times"></i></div>
+        <div class="modal-icon"><i class="fas fa-hand-holding-heart"></i></div>
+        <h2>للدعم</h2>
+        <ul class="reasons-list">
+          <li><i class="fas fa-check-circle"></i> <strong>مساعدتي على طلب العلم الشرعي ونشر الخير</strong></li>
+          <li><i class="fas fa-check-circle"></i> <strong>دعمي شخصيا ماديا</strong></li>
+        </ul>
+        <div class="support-buttons">
+          <a href="https://www.paypal.com/paypalme/YFitraAwakeningY" target="_blank" class="support-button paypal"><i class="fab fa-paypal"></i> باي بال (PayPal)</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div style="margin-bottom: 20px;">
+        <a href="#" onclick="openSupportModal(event)" style="display: inline-flex; align-items: center; gap: 10px; background: var(--support); color: var(--dark); padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: all 0.3s ease;">
+          <i class="fas fa-hand-holding-usd"></i> ادعم المنصة
+        </a>
+      </div>
+      <p>© 2026 منصة أمجاد الأمة</p>
+    </footer>
+  </div>
+
+  <script>
+    function getYouTubeThumbnailUrl(videoId) {
+     // return `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
+    }
+
+    // دالة لفتح PDF في نافذة جديدة (لجميع المواد)
+    function openPDF(url) {
+      if (url) {
+        window.open(url, '_blank');
+      }
+    }
+
+    // تم إزالة دالة downloadPDF لأننا لم نعد نحتاجها
+
+    const courseContent = {
+      'ilm': { 
+        title: 'خلاصة تعظيم العلم', 
+        description: 'شرح خلاصة تعظيم العلم للشيخ صالح العصيمي', 
+        videos: [ { title: 'خلاصة تعظيم العلم', duration: '2:24:09', description: 'ما ينبغي للطالب التحلي به قبل البدأ', youtubeId: 'cXkz44mRqQw' } ], 
+        pdf: { 
+          title: 'خلاصة تعظيم العلم', 
+          description: 'متن خلاصة تعظيم العلم', 
+          url: 'https://drive.google.com/file/d/1dH63JDry3sYwNS6Q9hnKOwZDl4JFKs-5/view' 
+        } 
+      },
+      'aqida': { 
+        title: 'أعلام السنة المنشورة', 
+        description: 'شرح أعلام السنة المنشورة لحافظ بن أحمد الحكمي', 
+        videos: [ { title: 'أعلام السنة المنشورة', duration: '10:46:18', description: 'كاملا', youtubeId: 'zHDoEq5PjLg' } ], 
+        pdf: { 
+          title: 'أعلام السنة المنشورة', 
+          description: 'متن أعلام السنة المنشورة', 
+          url: 'https://drive.google.com/file/d/1yTEx-PckKSVbCom6qkSQUB0PnZrLg45U/view' 
+        } 
+      },
+      'tawheed': { 
+        title: 'كتاب التوحيد', 
+        description: 'شرح كتاب التوحيد للإمام محمد بن عبد الوهاب', 
+        videos: [ 
+          { title: 'كتاب التوحيد', duration: '1:01:24', description: 'شرح أبواب من كتاب التوحيد', youtubeId: 'cXK_2kpgcvU' }, 
+          { title: 'كتاب التوحيد', duration: '1:25:15', description: 'شرح أبواب من كتاب التوحيد', youtubeId: '7U-QEvZ_NuA' }, 
+          { title: 'كتاب التوحيد', duration: '2:53:13', description: 'شرح أبواب من كتاب التوحيد', youtubeId: 'dCAFSDXEezw' }, 
+          { title: 'كتاب التوحيد', duration: '1:26:30', description: 'شرح أبواب من كتاب التوحيد', youtubeId: 'bxCVcTosG88' }, 
+          { title: 'كتاب التوحيد', duration: '57:10', description: 'شرح أبواب من كتاب التوحيد', youtubeId: 'BTvO5rGPHxY' }, 
+          { title: 'كتاب التوحيد', duration: '1:40:52', description: 'شرح أبواب من كتاب التوحيد', youtubeId: 'a3MsPkB2jsw' } 
+        ], 
+        pdf: { 
+          title: 'كتاب التوحيد الذي هو حق الله على العبيد', 
+          description: 'كتاب التوحيد', 
+          url: 'https://drive.google.com/file/d/1um54Abo7udXuTVa4fCSQu-HSB_sDzacv/view' 
+        } 
+      },
+      'fiqh': { 
+        title: 'المقدمة الفقهية الصغرى', 
+        description: 'شرح المقدمة الفقهية الصغرى في الفقه الحنبلي', 
+        videos: [ 
+          { title: 'الجزء الأول', duration: '1:38:30', description: 'شرح كتاب الطهارة والصلاة', youtubeId: '18T0VG4YK64' }, 
+          { title: 'الجزء الثاني', duration: '56:04', description: 'شرح كتاب الطهارة والصلاة', youtubeId: 'SX8ZXpyrIzA' } 
+        ], 
+        pdf: { 
+          title: 'المقدمة الفقهية الصغرى', 
+          description: 'متن فقهي مختصر في الفقه الحنبلي', 
+          url: 'https://drive.google.com/file/d/1sSAaOZw74vDVO6f_L1LAw3XyUhqFgoXo/view' 
+        } 
+      },
+      'tafsir': { 
+        title: 'تفسير الفاتحة والحزب الستين', 
+        description: 'شرح الشيخ عثمان الخميس للفاتحة والحزب الستين', 
+        videos: [ { title: 'الفاتحة والحزب الستين', duration: '2:34:18', description: 'تفسير الفاتحة والحزب', youtubeId: 'oxhfZe8pyQo' } ], 
+        pdf: { 
+          title: 'الفاتحة والحزب الستين', 
+          description: 'الفاتحة والحزب الستين', 
+          url: 'https://drive.google.com/file/d/1Z12F8DrDCoSBQLGPIWW2hB8E9_wvm0ZR/view' 
+        } 
+      },
+      'arbaeen': { 
+        title: 'الأربعون النووية', 
+        description: 'شرح الأربعون النووية للإمام النووي', 
+        videos: [ { title: 'الأربعين النووية', duration: '5:01:22', description: 'أحاديث من جوامع الكلم من أحاديث النبي صلى الله عليه وسلم', youtubeId: '0Qif87wy-XY' } ], 
+        pdf: { 
+          title: 'الأربعون النووية', 
+          description: 'متن الأربعين النووية', 
+          url: 'https://drive.google.com/file/d/19GOYqYO6dJqb-QrV30koJsBloJHWo8DC/view' 
+        } 
+      },
+      'kabair': { 
+        title: 'منظومة الكبائر', 
+        description: 'شرح منظومة الكبائر للحجاوي', 
+        videos: [ { title: 'الكبائر', duration: '5:01:22', description: 'جملة من كبائر الذنوب', youtubeId: 'bAjT9s_gn0o' } ], 
+        pdf: null 
+      },
+      'adab': { 
+        title: 'الآداب', 
+        description: 'شرح الآداب العشرة لصالح العصيمي', 
+        videos: [ { title: 'الآداب العشرة', duration: '5:01:22', description: 'الآداب التي ينبغي للمسلم التحلي بها', youtubeId: 'z-w124xyoMo' } ], 
+        pdf: { 
+          title: 'الآداب العشرة', 
+          description: 'متن الآداب العشرة', 
+          url: 'https://drive.google.com/file/d/1Cncyh3RRXo-LuiCb4LtLOi0VKbgXm7dB/view' 
+        } 
+      },
+      'azkar sabah': { 
+        title: 'أذكار الصباح والمساء', 
+        description: 'شرح الخلاصة الحسناء في أذكار الصباح والمساء للشيخ صالح العصيمي', 
+        videos: [ { title: 'الخلاصة الحسناء في أذكار الصباح والمساء', duration: '5:01:22', description: 'ما يقول المسلم في الصباح والسماء', youtubeId: 'dGaPiA0tOUE' } ], 
+        pdf: { 
+          title: 'الخلاصة الحسناء في أذكار الصباح والمساء', 
+          description: 'متن الخلاصة الحسناء في أذكار الصباح والمساء', 
+          url: 'https://drive.google.com/file/d/19ywbt0LFfRX8aCgeXYGSTkDEoHWdfWNO/view' 
+        } 
+      },
+      'azkar salah': { 
+        title: 'أذكار بعد الصلوات', 
+        description: 'شرح الباقيات الصالحات من الأذكار بعد الصلوات للشيخ صالح العصيمي', 
+        videos: [ { title: 'أذكار بعد الصلوات', duration: '5:01:22', description: 'فيما يقال من أذكار بعد الصلوات', youtubeId: 'Ukem1jcqmsg' } ], 
+        pdf: { 
+          title: 'الباقيات الصالحات من الأذكار بعد الصلوات', 
+          description: 'متن الباقيات الصالحات من الأذكار بعد الصلوات', 
+          url: 'https://drive.google.com/file/d/1o8oax5C4b8hbYtYHI0uMrxf1vyaeGEV-/view' 
+        } 
+      },
+      'qasida': { 
+        title: 'قصيدة السير إلى الله والدار الآخرة', 
+        description: 'شرح قصيدة السير إلى الله والدار الآخرة للشيخ السعدي', 
+        videos: [ { title: 'قصيدة السير إلى الله والدار', duration: '1:25:22', description: 'ما ينبغ للسائر في طريق الله أن يتحلي به', youtubeId: 'Fz9Ma2H0e3Y' } ], 
+        pdf: { 
+          title: 'قصيدة السير إلى الله والدار', 
+          description: 'متن قصيدة السير إلى الله والدار', 
+          url: 'https://drive.google.com/file/d/1UkdFynXkd7-Va3adyXDETauuR5csI0Mu/view' 
+        } 
+      },
+      'arjooza': { 
+        title: 'السيرة النبوية', 
+        description: 'شرح الأرجوزة الميئية لعلي بن علي ابن أبي العز الحنفي الدمشقي', 
+        videos: [ 
+          { title: 'الأرجوزة الميئية', duration: '5:01:22', description: 'ذكر حال أشرف البرية الجزء الأول', youtubeId: 'ZweMElpBpEE' }, 
+          { title: 'الأرجوزة الميئية', duration: '5:01:22', description: 'ذكر حال أشرف البرية الجزء الثاني', youtubeId: 'dgD0TE2p2dw' } 
+        ], 
+        pdf: { 
+          title: 'الأرجوزة الميئية', 
+          description: 'متن الأرجوزة الميئية', 
+          url: 'https://drive.google.com/file/d/1QP52ColmmZU-sBsmtBxInQ5YJf-hEqxQ/view' 
+        } 
+      },
+      'fadael': { 
+        title: 'فضائل الأعمال', 
+        description: 'شرح رياض الصالحين للإمام النووي', 
+        videos: [ 
+          { title: 'رياض الصالحين:كتاب الفضائل 1', duration: '15:18', description: 'شرح كتاب الفضائل من رياض الصالحين', youtubeId: 'ruAyZkgfegc' }, 
+          { title: 'رياض الصالحين:كتاب الفضائل 2', duration: '12:04', description: 'شرح كتاب الفضائل من رياض الصالحين', youtubeId: '0hAeZv4E0Qs' }, 
+          { title: 'رياض الصالحين:كتاب الفضائل 3', duration: '10:15', description: 'شرح كتاب الفضائل من رياض الصالحين', youtubeId: 'Z_fDz8f_awg' }, 
+          { title: 'رياض الصالحين:كتاب الفضائل 4', duration: '13:09', description: 'شرح كتاب الفضائل من رياض الصالحين', youtubeId: 'lgHHLmGA3ns' }, 
+          { title: 'رياض الصالحين:كتاب الفضائل 5', duration: '3:52', description: 'شرح كتاب الفضائل من رياض الصالحين', youtubeId: '8E3m3jfgneA' }, 
+          { title: 'رياض الصالحين:كتاب الفضائل 6', duration: '19:48', description: 'شرح كتاب الفضائل من رياض الصالحين', youtubeId: 'zyHCp874uuk' } 
+        ], 
+        pdf: null 
+      },
+      'waswas': { 
+        title: 'الوسواس القهري', 
+        description: 'طريقة التعامل مع الوسواس القهري', 
+        videos: [ 
+          /* { 
+            title: 'الوسواس القهري - فيديو', 
+            duration: '54:46', 
+            description: 'طرق التعامل مع الوسواس', 
+            youtubeId: '5QOvIGh0GVc' 
+          }, */
+          { 
+            title: 'الوسواس القهري - مقال', 
+            duration: 'مقالة', 
+            description: 'الوسواس القهري - إسلام سؤال وجواب',
+            type: 'article',
+            url: 'https://islamqa.info/ar/researches/12/%D8%A7%D9%84%D9%88%D8%B3%D9%88%D8%A7%D8%B3-%D8%A7%D9%84%D9%82%D9%87%D8%B1%D9%8A',
+          } 
+        ], 
+        pdf: null 
+      },
+      'quran': { 
+        title: 'مصاحبة القرآن الكريم', 
+        description: 'فضل تلاوة القرآن وحفظه والعمل به', 
+        videos: [ { title: 'مصاحبة القرآن الكريم', duration: '1:30:32', description: 'كيفية مصاحبة القرآن الكريم', youtubeId: 'lkX6mcCD3CI' } ], 
+        pdf: null 
+      },
+      'salah': { 
+        title: 'الخشوع في الصلاة', 
+        description: 'خطوات الخشوع في الصلاة', 
+        videos: [ { title: 'الخشوع في الصلاة', duration: '19:17', description: 'خطوات الخشوع في الصلاة', youtubeId: 'ZFSa5PpVb84' } ], 
+        pdf: null 
+      },
+      'burhan': { 
+        title: 'بصائر', 
+        description: 'أكبر مشروع فكري في نقد الإلحاد وبيان بعض أدلة صحة الإسلام', 
+        videos: null, 
+        pdf: { 
+          title: 'بصائر', 
+          description: 'أكبر مشروع فكري في نقد الإلحاد وبيان بعض أدلة صحة الإسلام', 
+          url: 'https://drive.google.com/file/d/1DXDOhlgXGwo2ZUFeUD3VsBeKVBmlqRtQ/view'
+        } 
+      },
+      'evil': { 
+        title: 'أبواب الشر', 
+        description: 'بعض أبواب الشر على الأمة الإسلامية', 
+        videos: null, 
+        pdf: { 
+          title: 'أبواب الشر', 
+          description: 'بعض أبواب الشر على الأمة الإسلامية', 
+          // تغيير: استخدام رابط خارجي بدلاً من ملف محلي
+          url: 'https://drive.google.com/file/d/1nIyUwZOLtqPt5Mnmrm5ESL6HN30ou5Aj/view' // رابط PDF كمثال
+        } 
+      },
+      /*'adab-dawah': { 
+        title: 'اجعل لك مشروع دعوة', 
+        description: 'حاجة الأمة إلى مشاريع دعوية', 
+        videos: [ { title: 'اجعل لك مشروع دعوة', duration: '2:35', description: 'كن سببا في نصر الأمة', youtubeId: '88TcB14rW8I' } ], 
+        pdf: null 
+      },*/
+      'afkar': { 
+        title: 'أفكار لمشاريع دعوية', 
+        description: 'أفكار لمشاريع دعوية', 
+        videos: [], 
+        pdf: { 
+          title: 'أفكار لمشاريع دعوية', 
+          description: 'دليل عملي للدعاة', 
+          // تغيير: استخدام رابط خارجي بدلاً من ملف محلي
+          url: 'https://drive.google.com/file/d/1iomTxExQkNxTbpeJY2BdrrM4-1cPgKrw/view' // رابط PDF كمثال
+        } 
+      }
+    };
+
+    // دالة التمرير إلى قسم الفيديوهات
+    function scrollToVideos() {
+      const videosSection = document.querySelector('.videos-showcase');
+      if (videosSection) {
+        videosSection.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start' 
+        });
+        
+        // إضافة تأثير تمييز بسيط
+        videosSection.classList.add('highlight-videos');
+        setTimeout(() => {
+          videosSection.classList.remove('highlight-videos');
+        }, 1000);
+      }
+    }
+
+    // دالة مخصصة لفتح المحتوى (فيديو يوتيوب أو رابط خارجي)
+    function openContent(content) {
+      if (content.url) {
+        window.open(content.url, '_blank');
+      } else if (content.youtubeId) {
+        window.open(`https://www.youtube.com/watch?v=${content.youtubeId}`, '_blank');
+      }
+    }
+
+    function openSupportModal(e) { e.preventDefault(); e.stopPropagation(); document.getElementById('supportModal').classList.add('active'); }
+    function closeSupportModal() { document.getElementById('supportModal').classList.remove('active'); }
+    document.getElementById('supportModal').addEventListener('click', function(e) { if(e.target === this) closeSupportModal(); });
+
+    // تحديث دالة showDetail لإدارة تاريخ التصفح
+    function showDetail(courseId, event) {
+      if (event) { 
+        event.preventDefault(); 
+        event.stopPropagation(); 
+      }
+      
+      let course = courseContent[courseId];
+      if (!course) {
+        let spanText = "مادة علمية";
+        try { spanText = document.querySelector(`a[onclick*="${courseId}"] span`).textContent; } catch (e) {}
+        course = { title: spanText, description: 'محتوى هذه المادة قيد الإعداد وسيتم رفعه قريباً بإذن الله', videos: [], pdf: null };
+      }
+      
+      document.getElementById('levels-page').style.display = 'none';
+      const detailPage = document.getElementById('detail-page');
+      detailPage.style.display = 'block';
+      
+      // إضافة حالة جديدة في تاريخ التصفح عند فتح صفحة التفاصيل
+      history.pushState({page: 'detail', courseId: courseId}, '', window.location.pathname);
+      
+      // بداية بناء محتوى صفحة التفاصيل
+      let htmlContent = `
+        <a href="#" onclick="goBackToLevels(event)" class="back-to-levels">
+          <i class="fas fa-arrow-right"></i> العودة إلى المستويات
+        </a>
+        
+        <div class="detail-header">
+          <h2>${course.title}</h2>
+          <p>${course.description}</p>
+        </div>
+      `;
+      
+      // إحصائيات المحتوى
+      const hasPdf = course.pdf !== null && course.pdf !== undefined;
+      const videosCount = course.videos ? course.videos.length : 0;
+      
+      htmlContent += `
+        <div class="content-stats">
+          ${hasPdf ? `
+            <div class="stat-item pdf-stat" onclick="openPDF('${course.pdf.url}')" style="cursor: pointer;">
+              <i class="fas fa-file-pdf"></i>
+              <span>ملف PDF - قراءة</span>
+            </div>
+          ` : ''}
+          ${videosCount > 0 ? `
+            <div class="stat-item video-stat" onclick="scrollToVideos()" style="cursor: pointer;">
+              <i class="fas fa-video"></i>
+              <span>${videosCount} ${videosCount === 1 ? 'فيديو' : 'فيديوهات'}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      
+      // عرض PDF بشكل بارز
+      if (course.pdf) {
+        htmlContent += `
+          <div class="pdf-highlight-card">
+            <div class="pdf-highlight-icon">
+              <i class="fas fa-file-pdf"></i>
+            </div>
+            <div class="pdf-highlight-content">
+              <h3>📘 ${course.pdf.title}</h3>
+              <p>${course.pdf.description}</p>
+              <a href="#" class="pdf-download-btn" onclick="event.preventDefault(); event.stopPropagation(); openPDF('${course.pdf.url}'); return false;">
+                <i class="fas fa-external-link-alt"></i> 
+                قراءة
+              </a>
+            </div>
+          </div>
+        `;
+      }
+      
+      // عرض الفيديوهات
+      if (course.videos && course.videos.length > 0) {
+        htmlContent += `
+          <div class="videos-showcase">
+            <h3>
+              <i class="fas fa-play-circle"></i> 
+              دروس الفيديو المصورة (${videosCount})
+            </h3>
+            <div class="videos-grid">
+        `;
+        
+        course.videos.forEach((video, index) => {
+          let thumbnailStyle = '';
+          let videoBadge = '';
+          
+          if (video.type === 'article') {
+            thumbnailStyle = `style="background-image: url('${video.image || 'Images/article-placeholder.png'}'); background-size: cover; background-position: center;"`;
+            videoBadge = '<span class="video-badge"><i class="fas fa-file-alt"></i> مقالة</span>';
+          } else if (video.youtubeId) {
+            thumbnailStyle = `style="background-image: url('${getYouTubeThumbnailUrl(video.youtubeId)}'); background-size: cover; background-position: center;"`;
+            videoBadge = '<span class="video-badge"><i class="fab fa-youtube"></i> فيديو</span>';
+          } else {
+            thumbnailStyle = `style="background: linear-gradient(135deg, #1a5f7a 0%, #57c5b6 100%);"`;
+          }
+          
+          htmlContent += `
+            <div class="video-card" onclick='openContent(${JSON.stringify(video).replace(/'/g, "\\'")})'>
+              <div class="video-thumbnail" ${thumbnailStyle}>
+                ${videoBadge}
+                <div class="video-play-btn">
+                  <i class="fas fa-play-circle"></i>
+                </div>
+              </div>
+              <div class="video-info">
+                <h3>${index+1}. ${video.title}</h3>
+                <p>${video.description}</p>
+                <span class="video-duration">
+                  <i class="fas fa-clock"></i> ${video.duration}
+                </span>
+              </div>
+            </div>
+          `;
+        });
+        
+        htmlContent += `</div></div>`;
+      }
+      
+      // إذا لم يكن هناك أي محتوى
+      if (!course.pdf && (!course.videos || course.videos.length === 0)) {
+        htmlContent += `
+          <div class="empty-state">
+            <i class="fas fa-file-circle-exclamation"></i>
+            <h3>لا توجد مواد متاحة حالياً</h3>
+            <p>سيتم إضافة محتوى هذه المادة قريباً بإذن الله</p>
+          </div>
+        `;
+      }
+      
+      // إضافة زر العودة في الأسفل
+      htmlContent += `
+        <div style="text-align:center; margin-top:40px;">
+          <a href="#" onclick="goBackToLevels(event)" class="back-to-levels">
+            <i class="fas fa-arrow-right"></i> العودة إلى المستويات
+          </a>
+        </div>
+      `;
+      
+      detailPage.innerHTML = htmlContent;
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    // تحديث دالة goBackToLevels لمنع الانتقال للخارج
+    function goBackToLevels(e) { 
+      if(e) { 
+        e.preventDefault(); 
+        e.stopPropagation(); 
+      } 
+      
+      // إخفاء صفحة التفاصيل وإظهار صفحة المستويات
+      document.getElementById('levels-page').style.display = 'block'; 
+      document.getElementById('detail-page').style.display = 'none'; 
+      window.scrollTo({top:0, behavior:'smooth'});
+      
+      // استبدال الحالة الحالية في التاريخ بدلاً من إضافة حالة جديدة
+      // هذا يمنع زر الرجوع من الانتقال إلى الصفحة السابقة
+      history.replaceState({page: 'levels'}, '', window.location.pathname);
+    }
+
+    // إضافة مستمع حدث للتعامل مع زر الرجوع في المتصفح
+    window.addEventListener('popstate', function(event) {
+      // التحقق من الصفحة الظاهرة حالياً
+      const levelsPage = document.getElementById('levels-page');
+      const detailPage = document.getElementById('detail-page');
+      
+      if (detailPage.style.display === 'block') {
+        // إذا كانت صفحة التفاصيل ظاهرة، نعود إلى صفحة المستويات
+        levelsPage.style.display = 'block';
+        detailPage.style.display = 'none';
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      }
+      // إذا كانت صفحة المستويات ظاهرة، ندع المتصفح يتعامل بشكل طبيعي
+    });
+
+    function goBackToHome(e) { 
+      if(e) { 
+        e.preventDefault(); 
+        e.stopPropagation(); 
+      } 
+      window.location.href = 'index.html'; 
+      return false; 
+    }
+
+    function toggleLinks(cardId, event) {
+      if (event) event.stopPropagation();
+      
+      const card = document.getElementById(cardId);
+      const links = document.getElementById(`links-${cardId}`);
+      const icon = card.querySelector('.card-icon i');
+      
+      if (links.style.display === 'block') {
+        closeSection(cardId, event);
+      } else {
+        document.querySelectorAll('.card').forEach(c => {
+          const cardID = c.id;
+          if (cardID !== cardId) {
+            const otherLinks = document.getElementById(`links-${cardID}`);
+            const otherIcon = c.querySelector('.card-icon i');
+            if (otherLinks) {
+              otherLinks.style.display = 'none';
+              c.classList.remove('active');
+              if (otherIcon) otherIcon.className = 'fas fa-chevron-down';
+            }
+          }
+        });
+        
+        links.style.display = 'block';
+        card.classList.add('active');
+        icon.className = 'fas fa-chevron-up';
+        
+        if(window.innerWidth < 768) {
+          card.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      }
+    }
+
+    function closeSection(cardId, event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      
+      const card = document.getElementById(cardId);
+      const links = document.getElementById(`links-${cardId}`);
+      const icon = card.querySelector('.card-icon i');
+      
+      links.style.display = 'none';
+      card.classList.remove('active');
+      icon.className = 'fas fa-chevron-down';
+    }
+
+    window.addEventListener('load', function() {
+      window.scrollTo(0, 0);
+      
+      const detailPage = document.getElementById('detail-page');
+      const levelsPage = document.getElementById('levels-page');
+      
+      if (detailPage && levelsPage) {
+        detailPage.style.display = 'none';
+        levelsPage.style.display = 'block';
+      }
+      
+      document.querySelectorAll('.card').forEach(card => {
+        const links = card.querySelector('.links');
+        const icon = card.querySelector('.card-icon i');
+        if (links) {
+          links.style.display = 'none';
+          card.classList.remove('active');
+          if (icon) icon.className = 'fas fa-chevron-down';
+        }
+      });
+      
+      // تعيين الحالة الأولية للتاريخ
+      history.replaceState({page: 'levels'}, '', window.location.pathname);
+      
+      console.log('تم إعادة تحميل الصفحة والعودة إلى الأعلى');
+    });
+
+    if (history.scrollRestoration) {
+      history.scrollRestoration = 'manual';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = `opacity 0.5s ease ${index*0.1}s, transform 0.5s ease ${index*0.1}s`;
+        setTimeout(() => {
+          card.style.opacity = '1'; 
+          card.style.transform = 'translateY(0)';
+        }, 100 + (index * 100));
+      });
+    });
+  </script>
+</body>
+</html>
